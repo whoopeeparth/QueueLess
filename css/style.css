@@ -1,1 +1,376 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
 
+:root {
+    --navy: #111c44;
+    --indigo: #4f46e5;
+    --bg: #f4f6fc;
+    --white: #fff;
+    --text: #1e2440;
+    --muted: #5d6585;
+    --line: #dfe3f2;
+    --red: #b42318;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+    color: var(--navy);
+}
+
+h2 {
+    font-size: 1.25rem;
+    margin: 2rem 0 1rem;
+    color: var(--navy);
+}
+
+p {
+    color: var(--muted);
+}
+
+/* Header and layout */
+.topbar {
+    background: var(--navy);
+    color: var(--white);
+    padding: .9rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.topbar nav {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    flex-wrap: wrap;
+}
+
+.brand {
+    color: var(--white);
+    font-weight: 800;
+    font-size: 1.35rem;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 2rem 1.25rem;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: .6rem 1.1rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.primary {
+    background: var(--indigo);
+    color: var(--white);
+}
+
+.outline {
+    border-color: var(--indigo);
+    color: var(--indigo);
+    background: var(--white);
+}
+
+.light {
+    background: var(--white);
+    color: var(--navy);
+}
+
+.ghost {
+    color: var(--white);
+    background: transparent;
+    border-color: #ffffff55;
+}
+
+.danger {
+    background: var(--white);
+    color: var(--red);
+    border-color: var(--red);
+}
+
+.btn:hover:not(:disabled) {
+    filter: brightness(.93);
+}
+
+.btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.block {
+    width: 100%;
+}
+
+:focus-visible {
+    outline: 3px solid #a5b4fc;
+    outline-offset: 2px;
+}
+
+/* Home page */
+.hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 800;
+}
+
+.hero p {
+    margin: 1rem 0 1.5rem;
+    font-size: 1.1rem;
+}
+
+.hero .btn {
+    margin: 0 .5rem .5rem 0;
+}
+
+/* Cards */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.wide {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.25rem;
+    box-shadow: 0 6px 20px #111c440d;
+}
+
+.card h3 {
+    margin: .6rem 0 .25rem;
+}
+
+.card .btn {
+    margin-top: .8rem;
+}
+
+.badge {
+    background: #e8e7fd;
+    color: var(--indigo);
+    padding: .2rem .6rem;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: .85rem;
+}
+
+/* Token ticket */
+.ticket {
+    position: relative;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 18px;
+    padding: 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.ticket strong {
+    font-size: 2.8rem;
+    letter-spacing: 2px;
+    border-block: 2px dashed #ffffff55;
+    padding: .5rem 0;
+}
+
+.ticket::before,
+.ticket::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--bg);
+    transform: translateY(-50%);
+}
+
+.ticket::before {
+    left: -11px;
+}
+
+.ticket::after {
+    right: -11px;
+}
+
+.ticket.serving {
+    background: var(--indigo);
+}
+
+.sample {
+    transform: rotate(3deg);
+}
+
+/* Login and register */
+.auth {
+    max-width: 400px;
+    margin: 3rem auto;
+    width: calc(100% - 2rem);
+}
+
+.switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .5rem;
+    margin: 1rem 0;
+}
+
+.switch button {
+    padding: .6rem;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 8px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.switch button.active {
+    background: var(--navy);
+    color: var(--white);
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin: .8rem 0 .3rem;
+}
+
+input {
+    width: 100%;
+    padding: .7rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.error {
+    color: var(--red);
+    min-height: 1.6rem;
+    margin: .4rem 0;
+}
+
+.hint {
+    margin-top: 1rem;
+    font-size: .9rem;
+    text-align: center;
+}
+
+/* Dashboards */
+.message {
+    min-height: 1.6rem;
+    color: var(--indigo);
+    font-weight: 600;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.tab {
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    color: var(--text);
+}
+
+.tab.active {
+    border-color: var(--indigo);
+    box-shadow: 0 0 0 2px var(--indigo);
+}
+
+.tab strong {
+    display: block;
+    margin-top: .6rem;
+}
+
+.control {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) 2fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.control .ticket ~ .btn {
+    width: 100%;
+    margin-top: .75rem;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    text-align: left;
+    padding: .65rem;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+}
+
+/* Small screens */
+@media (max-width: 750px) {
+    .hero,
+    .control {
+        grid-template-columns: 1fr;
+    }
+
+    .sample {
+        transform: none;
+    }
+}
