@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | QueueLess</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">QueueLess</a>
+        <nav>
+            <span id="userName"></span>
+            <button class="btn light" data-logout>Log out</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Student dashboard</h1>
+        <p id="message" class="message" role="status"></p>
+
+        <h2>Your active tokens</h2>
+        <section id="myTokens" class="grid wide"></section>
+
+        <h2>Get a token</h2>
+        <section id="departments" class="grid"></section>
+
+        <h2>Recent tokens</h2>
+        <section id="history" class="card"></section>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>
